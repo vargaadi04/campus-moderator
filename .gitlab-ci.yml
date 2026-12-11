@@ -1,0 +1,65 @@
+stages: [verify, optional]
+
+.python:
+  image: python:3.13-slim-bookworm
+  before_script:
+    - python -m pip install --disable-pip-version-check uv==0.11.26
+
+api:
+  stage: verify
+  image: node:24-bookworm-slim
+  script:
+    - sh scripts/check.sh api
+  artifacts:
+    when: always
+    paths: [apps/api/coverage/]
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: apps/api/coverage/cobertura-coverage.xml
+
+worker:
+  stage: verify
+  extends: .python
+  script:
+    - sh scripts/check.sh worker
+  artifacts:
+    when: always
+    paths: [apps/worker/coverage.xml]
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: apps/worker/coverage.xml
+
+containers:
+  stage: verify
+  image: docker:29-cli
+  services:
+    - name: docker:29-dind
+      alias: docker
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ''
+    HEALTHCHECK_TCP_PORT: '2375'
+  script:
+    - docker compose config --quiet
+    - docker compose build api worker
+    - sh scripts/compose-test.sh
+
+real-model:
+  stage: optional
+  extends: .python
+  when: manual
+  allow_failure: true
+  variables:
+    AMQP_URL: amqp://guest:guest@localhost/
+    MODEL_CACHE_DIR: .local/model-cache
+    HF_HUB_DISABLE_TELEMETRY: '1'
+    RUN_REAL_MODEL: '1'
+  script:
+    - uv sync --locked --project apps/worker --extra model
+    - uv run --locked --project apps/worker --extra model pytest -q apps/worker/tests -m model
+    - uv run --locked --project apps/worker --extra model python evaluation/scripts/evaluate.py --output evaluation/reports/ci.json
+    - uv run --locked --project apps/worker --extra model python benchmarks/inference.py --output benchmarks/ci.json
+  artifacts:
+    paths: [evaluation/reports/ci.json, benchmarks/ci.json]

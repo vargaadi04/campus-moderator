@@ -1,0 +1,11 @@
+# Campus Moderator engineering instructions
+
+- Keep the TypeScript Fastify API, Python worker and their shared broker contracts in this monorepo. The API owns PostgreSQL. The worker communicates with the API through RabbitMQ and uses the classifier protocol for inference.
+- Wire concrete dependencies in `server.ts` and `main.py`. Keep HTTP, application logic, SQL, transport, and inference in their respective modules. Use strict TypeScript and typed Python.
+- Use English and established domain names. Use camelCase in TypeScript, snake_case in Python and SQL, and PascalCase for event names. Prefer small, direct functions and reuse existing logic.
+- Define wire changes in `contracts/schemas` first. Validate at both service boundaries and update the shared fixtures and both language suites. Use a new version for an incompatible contract or topology. Keep labels and limits consistent with the deployed model.
+- Add a new ordered migration for schema changes. Keep constraints, ownership filters, and replay behavior correct for existing rows. Never rewrite a migration already applied to a shared database.
+- Commit job creation and the outbox insert together. Publish with mandatory routing and confirms. Acknowledge request processing after confirming its result or retry publication. Acknowledge result processing after the database commits. Preserve the first terminal outcome and the unique result per job.
+- Add regression tests for changed behavior. Run `sh scripts/check.sh api`, `sh scripts/check.sh worker`, and `sh scripts/compose-test.sh` where Docker is available. Run real-model checks when changing model, tokenizer, or scoring logic. Build the API with `npm run build` and build both images with `docker compose build api worker`.
+- Use parameterized SQL, secure authentication defaults, and log only sanitized metadata. Keep credentials, authorization headers, passwords and moderation text out of logs. Use owned synthetic data and separate test databases and virtual hosts.
+- Update the README and relevant API, reliability, architecture, and model documents when behavior changes. Cite actual measurements with sample sizes and commands. Record material design decisions in ADRs.

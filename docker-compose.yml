@@ -1,0 +1,120 @@
+services:
+  postgres:
+    image: campus-moderator-postgres:local
+    build:
+      context: .
+      dockerfile: infrastructure/postgres.Dockerfile
+    environment:
+      POSTGRES_DB: campus_moderator
+      POSTGRES_USER: campus
+      POSTGRES_PASSWORD: campus-local
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'campus', '-d', 'campus_moderator']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  rabbitmq:
+    image: campus-moderator-rabbitmq:local
+    build:
+      context: .
+      dockerfile: infrastructure/rabbitmq.Dockerfile
+    hostname: campus-rabbit
+    environment:
+      RABBITMQ_DEFAULT_USER: campus
+      RABBITMQ_DEFAULT_PASS: campus-local
+    ports:
+      - '127.0.0.1:15672:15672'
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ['CMD', 'rabbitmq-diagnostics', '-q', 'check_port_connectivity']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  migrate:
+    image: campus-moderator-api:local
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      DATABASE_URL: postgres://campus:campus-local@postgres:5432/campus_moderator
+    command: ['node', 'apps/api/dist/infrastructure/database/migrate.js']
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    image: campus-moderator-api:local
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    init: true
+    environment:
+      APP_ENV: development
+      API_HOST: 0.0.0.0
+      DATABASE_URL: postgres://campus:campus-local@postgres:5432/campus_moderator
+      AMQP_URL: amqp://campus:campus-local@rabbitmq:5672/
+      JWT_SECRET: local-campus-moderator-only-change-me-24
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-120}
+      AUTH_RATE_LIMIT_MAX: ${AUTH_RATE_LIMIT_MAX:-10}
+      OUTBOX_INTERVAL_MS: ${OUTBOX_INTERVAL_MS:-500}
+      CONSUMER_PREFETCH: ${CONSUMER_PREFETCH:-4}
+      AMQP_RETRY_LIMIT: ${AMQP_RETRY_LIMIT:-3}
+    ports:
+      - '127.0.0.1:${API_PORT:-3000}:3000'
+    stop_grace_period: 35s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
+
+  worker:
+    image: campus-moderator-worker:local
+    build:
+      context: .
+      dockerfile: apps/worker/Dockerfile
+    init: true
+    environment:
+      APP_ENV: development
+      AMQP_URL: amqp://campus:campus-local@rabbitmq:5672/
+      MODEL_NAME: ${MODEL_NAME:-unitary/toxic-bert}
+      MODEL_REVISION: ${MODEL_REVISION:-4d6c22e74ba2fdd26bc4f7238f50766b045a0d94}
+      MODEL_OFFLINE: ${MODEL_OFFLINE:-0}
+      POLICY_VERSION: ${POLICY_VERSION:-baseline-v1}
+      REVIEW_THRESHOLD: ${REVIEW_THRESHOLD:-0.35}
+      BLOCK_THRESHOLD: ${BLOCK_THRESHOLD:-0.80}
+      LABEL_THRESHOLDS: ${LABEL_THRESHOLDS:-{}}
+      TORCH_THREADS: ${TORCH_THREADS:-2}
+      CONSUMER_PREFETCH: ${CONSUMER_PREFETCH:-4}
+      AMQP_RETRY_LIMIT: ${AMQP_RETRY_LIMIT:-3}
+    volumes:
+      - model-cache:/model-cache
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'python3.13',
+          '-c',
+          "from urllib.request import urlopen; urlopen('http://127.0.0.1:8081/ready', timeout=3).close()",
+        ]
+      start_period: 3m
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    stop_grace_period: 35s
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+  rabbitmq-data:
+  model-cache:

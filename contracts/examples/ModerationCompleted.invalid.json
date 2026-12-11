@@ -1,0 +1,44 @@
+{
+  "eventId": "00000000-0000-4000-8000-000000000002",
+  "type": "ModerationCompleted",
+  "version": 2,
+  "correlationId": "00000000-0000-4000-8000-000000000004",
+  "jobId": "00000000-0000-4000-8000-000000000005",
+  "timestamp": "2026-01-01T10:00:00.000Z",
+  "payload": {
+    "decision": "ALLOW",
+    "categories": [
+      {
+        "label": "toxic",
+        "score": 0.01
+      },
+      {
+        "label": "severe_toxic",
+        "score": 0.01
+      },
+      {
+        "label": "obscene",
+        "score": 0.01
+      },
+      {
+        "label": "threat",
+        "score": 0.01
+      },
+      {
+        "label": "insult",
+        "score": 0.01
+      },
+      {
+        "label": "identity_hate",
+        "score": 0.01
+      }
+    ],
+    "model": {
+      "name": "example/model",
+      "revision": "example-revision"
+    },
+    "policyVersion": "baseline-v1",
+    "processingTimeMs": 42,
+    "attempt": 1
+  }
+}

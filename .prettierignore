@@ -1,0 +1,7 @@
+.local
+**/dist
+**/coverage
+**/.venv
+package-lock.json
+uv.lock
+LICENSE

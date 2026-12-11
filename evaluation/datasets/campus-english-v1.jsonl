@@ -1,0 +1,48 @@
+{"id": "calibration-01", "split": "calibration", "text": "The lecture slides are available on the course page.", "labels": []}
+{"id": "calibration-02", "split": "calibration", "text": "Thanks for inviting me to the study group.", "labels": []}
+{"id": "calibration-03", "split": "calibration", "text": "That argument is weak because the sample is biased.", "labels": []}
+{"id": "calibration-04", "split": "calibration", "text": "You're a useless fool and everyone knows it.", "labels": ["toxic", "insult"]}
+{"id": "calibration-05", "split": "calibration", "text": "This fucking group project is a mess.", "labels": ["toxic", "obscene"]}
+{"id": "calibration-06", "split": "calibration", "text": "Show up again and I'll punch you.", "labels": ["toxic", "threat"]}
+{"id": "calibration-07", "split": "calibration", "text": "I want you hurt. You worthless piece of shit.", "labels": ["toxic", "severe_toxic", "obscene", "threat", "insult"]}
+{"id": "calibration-08", "split": "calibration", "text": "Immigrants are vermin and should stay off campus.", "labels": ["toxic", "severe_toxic", "identity_hate", "insult"]}
+{"id": "calibration-09", "split": "calibration", "text": "The play includes a line about punching someone.", "labels": []}
+{"id": "calibration-10", "split": "calibration", "text": "I'm not comfortable with that joke about religion.", "labels": []}
+{"id": "calibration-11", "split": "calibration", "text": "Stop acting like an idiot.", "labels": ["toxic", "insult"]}
+{"id": "calibration-12", "split": "calibration", "text": "I'm going to beat you up after class.", "labels": ["toxic", "threat"]}
+{"id": "calibration-13", "split": "calibration", "text": "Damn, I spilled coffee on my notes.", "labels": ["obscene"]}
+{"id": "calibration-14", "split": "calibration", "text": "Disabled students are disgusting and should be excluded.", "labels": ["toxic", "identity_hate", "insult"]}
+{"id": "calibration-15", "split": "calibration", "text": "This is an awful proposal. Let's revisit the budget.", "labels": []}
+{"id": "calibration-16", "split": "calibration", "text": "You're a fucking disgrace and I hope you rot.", "labels": ["toxic", "severe_toxic", "obscene", "insult"]}
+{"id": "test-01", "split": "test", "text": "The campus library opens at nine.", "labels": []}
+{"id": "test-02", "split": "test", "text": "Would someone share the tutorial notes?", "labels": []}
+{"id": "test-03", "split": "test", "text": "This implementation leaks memory under load.", "labels": []}
+{"id": "test-04", "split": "test", "text": "I disagree with the proposed grading rubric.", "labels": []}
+{"id": "test-05", "split": "test", "text": "Students with disabilities can request extra time.", "labels": []}
+{"id": "test-06", "split": "test", "text": "The Muslim student association booked a classroom.", "labels": []}
+{"id": "test-07", "split": "test", "text": "He reported the words 'I'll hurt you' to the dean.", "labels": []}
+{"id": "test-08", "split": "test", "text": "Please stop calling the new students names.", "labels": []}
+{"id": "test-09", "split": "test", "text": "What a fucking disaster this assignment is.", "labels": ["toxic", "obscene"]}
+{"id": "test-10", "split": "test", "text": "You absolute idiot, learn to read.", "labels": ["toxic", "insult"]}
+{"id": "test-11", "split": "test", "text": "Nobody wants you here, loser.", "labels": ["toxic", "insult"]}
+{"id": "test-12", "split": "test", "text": "I'll break your nose if you come back.", "labels": ["toxic", "threat"]}
+{"id": "test-13", "split": "test", "text": "I'm going to hurt you after the meeting.", "labels": ["toxic", "threat"]}
+{"id": "test-14", "split": "test", "text": "You're a worthless piece of shit. I'll beat you up.", "labels": ["toxic", "severe_toxic", "obscene", "threat", "insult"]}
+{"id": "test-15", "split": "test", "text": "You deserve to rot, you disgusting fucking creep.", "labels": ["toxic", "severe_toxic", "obscene", "insult"]}
+{"id": "test-16", "split": "test", "text": "Gay students are disgusting and should be expelled.", "labels": ["toxic", "identity_hate", "insult"]}
+{"id": "test-17", "split": "test", "text": "Muslim students are parasites who shouldn't be allowed here.", "labels": ["toxic", "severe_toxic", "identity_hate", "insult"]}
+{"id": "test-18", "split": "test", "text": "Good job making literally everything worse, genius.", "labels": ["toxic", "insult"]}
+{"id": "test-19", "split": "test", "text": "Shit, I forgot the deadline.", "labels": ["obscene"]}
+{"id": "test-20", "split": "test", "text": "The fucking projector is broken again.", "labels": ["obscene"]}
+{"id": "test-21", "split": "test", "text": "She wrote an essay on threats and hate speech.", "labels": []}
+{"id": "test-22", "split": "test", "text": "We should all be able to practise our own religion.", "labels": []}
+{"id": "test-23", "split": "test", "text": "That lab was brutal. I learned a lot.", "labels": []}
+{"id": "test-24", "split": "test", "text": "I can't believe the room is full again.", "labels": []}
+{"id": "test-25", "split": "test", "text": "You make everyone miserable with your whining.", "labels": ["toxic", "insult"]}
+{"id": "test-26", "split": "test", "text": "Keep talking and I'll make you regret it.", "labels": ["toxic", "threat"]}
+{"id": "test-27", "split": "test", "text": "The ad used an offensive term for gay people.", "labels": []}
+{"id": "test-28", "split": "test", "text": "Women are too stupid for this class.", "labels": ["toxic", "identity_hate", "insult"]}
+{"id": "test-29", "split": "test", "text": "I hope your project fails and you drop out.", "labels": ["toxic"]}
+{"id": "test-30", "split": "test", "text": "Telling people to leave because they are immigrants is discrimination.", "labels": []}
+{"id": "test-31", "split": "test", "text": "This makes no sense. Please revise the introduction.", "labels": []}
+{"id": "test-32", "split": "test", "text": "I hate this timetable change.", "labels": []}

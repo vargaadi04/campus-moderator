@@ -1,0 +1,21 @@
+.env
+.env.*
+!.env.example
+.local/
+node_modules/
+dist/
+coverage/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+.DS_Store
+*.log
+
+# Personal study and interview notes (not part of the public repository)
+docs/learning-guide.hu.md
+docs/cv-technical-summary.hu.md

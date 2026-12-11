@@ -1,0 +1,32 @@
+services:
+  rabbitmq:
+    ports: !reset []
+
+  api:
+    ports: !reset []
+    environment:
+      APP_ENV: test
+      AUTH_RATE_LIMIT_MAX: 100
+      RATE_LIMIT_MAX: 1200
+      OUTBOX_INTERVAL_MS: 100
+
+  worker:
+    image: campus-moderator-worker:test
+    build:
+      args:
+        MODEL_DEPENDENCIES: '0'
+    environment:
+      APP_ENV: test
+      WORKER_CLASSIFIER: fake
+      AMQP_RETRY_LIMIT: '2'
+
+  tests:
+    image: campus-moderator-api:test
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: test
+    environment:
+      TEST_DATABASE_URL: postgres://campus:campus-local@postgres:5432/campus_moderator
+      TEST_AMQP_URL: amqp://campus:campus-local@rabbitmq:5672/
+      TEST_API_URL: http://api:3000

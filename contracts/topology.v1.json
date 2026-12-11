@@ -1,0 +1,11 @@
+{
+  "exchange": "campus.moderation.v1",
+  "retryExchange": "campus.moderation.retry.v1",
+  "deadExchange": "campus.moderation.dead.v1",
+  "retryDelaysMs": [1000, 5000, 20000],
+  "deliveryLimit": 20,
+  "routes": {
+    "request": "request",
+    "result": "result"
+  }
+}

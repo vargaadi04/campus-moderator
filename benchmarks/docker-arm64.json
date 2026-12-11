@@ -1,0 +1,227 @@
+{
+  "date": "2026-12-10",
+  "docker": {
+    "desktop": "4.102.0",
+    "engine": "29.10.1",
+    "compose": "5.8.1",
+    "platform": "linux/arm64",
+    "hostMemoryGiB": 16,
+    "logicalCpus": 10,
+    "vmMemoryBytes": 8319438848,
+    "nodeRuntime": "24.24.0",
+    "pythonRuntime": "3.13.18",
+    "postgres": "18.7",
+    "rabbitmq": "4.2.9",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.0",
+    "torchThreadsPerWorker": 2
+  },
+  "initialDockerEmptyCacheStartupMs": 22687,
+  "isolatedOfflineInference": {
+    "environment": {
+      "os": "Linux",
+      "architecture": "aarch64",
+      "python": "3.13.18",
+      "logicalCpus": 10,
+      "torchThreads": 2
+    },
+    "model": "unitary/toxic-bert",
+    "revision": "4d6c22e74ba2fdd26bc4f7238f50766b045a0d94",
+    "localFilesOnly": true,
+    "samples": 120,
+    "warmup": 10,
+    "tokenCounts": [9, 20, 82, 156],
+    "modelLoadSeconds": 3.843,
+    "meanMs": 74.4,
+    "p50Ms": 70.973,
+    "p95Ms": 113.988,
+    "p99Ms": 130.747,
+    "textsPerSecond": 13.441
+  },
+  "endToEnd": {
+    "outboxIntervalMs": 100,
+    "warmupJobsPerRun": 8,
+    "runs": [
+      {
+        "environment": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "logicalCpus": 10,
+          "node": "v24.21.0"
+        },
+        "model": "unitary/toxic-bert",
+        "revision": "4d6c22e74ba2fdd26bc4f7238f50766b045a0d94",
+        "samples": 120,
+        "concurrency": 1,
+        "workers": 1,
+        "pollMs": 120,
+        "submissionMs": {
+          "mean": 2.098,
+          "p50": 1.958,
+          "p95": 3.311,
+          "p99": 3.843
+        },
+        "statusReadSamples": 296,
+        "statusReadMs": {
+          "mean": 1.843,
+          "p50": 1.885,
+          "p95": 3.216,
+          "p99": 4.71
+        },
+        "completionMs": {
+          "mean": 183.83,
+          "p50": 128.378,
+          "p95": 251.447,
+          "p99": 252.188
+        },
+        "storedProcessingMs": {
+          "mean": 132.517,
+          "p50": 118,
+          "p95": 214,
+          "p99": 228
+        },
+        "inferenceMs": {
+          "mean": 76.233,
+          "p50": 72,
+          "p95": 116,
+          "p99": 126
+        },
+        "queueDispatchMs": {
+          "mean": 2.825,
+          "p50": 2,
+          "p95": 6,
+          "p99": 20
+        },
+        "throughputPerSecond": 5.44,
+        "resources": {
+          "snapshots": 12,
+          "peakTotalCpuPercent": 282.72,
+          "peakTotalMemoryMiB": 670.32,
+          "peakWorkerMemoryMiB": 420.9,
+          "peakWorkerCpuPercent": 276.35
+        },
+        "workerCompletionsIncludingWarmup": [128]
+      },
+      {
+        "environment": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "logicalCpus": 10,
+          "node": "v24.21.0"
+        },
+        "model": "unitary/toxic-bert",
+        "revision": "4d6c22e74ba2fdd26bc4f7238f50766b045a0d94",
+        "samples": 120,
+        "concurrency": 8,
+        "workers": 1,
+        "pollMs": 120,
+        "submissionMs": {
+          "mean": 4.416,
+          "p50": 3.621,
+          "p95": 10.53,
+          "p99": 16.881
+        },
+        "statusReadSamples": 764,
+        "statusReadMs": {
+          "mean": 2.749,
+          "p50": 2.476,
+          "p95": 4.784,
+          "p99": 8.294
+        },
+        "completionMs": {
+          "mean": 668.269,
+          "p50": 627.526,
+          "p95": 756.41,
+          "p99": 880.409
+        },
+        "storedProcessingMs": {
+          "mean": 600.692,
+          "p50": 606,
+          "p95": 708,
+          "p99": 750
+        },
+        "inferenceMs": {
+          "mean": 83.008,
+          "p50": 77,
+          "p95": 132,
+          "p99": 171
+        },
+        "queueDispatchMs": {
+          "mean": 455.717,
+          "p50": 462,
+          "p95": 576,
+          "p99": 630
+        },
+        "throughputPerSecond": 11.483,
+        "resources": {
+          "snapshots": 6,
+          "peakTotalCpuPercent": 569.6,
+          "peakTotalMemoryMiB": 782.43,
+          "peakWorkerMemoryMiB": 420.8,
+          "peakWorkerCpuPercent": 535.22
+        },
+        "workerCompletionsIncludingWarmup": [128]
+      },
+      {
+        "environment": {
+          "os": "darwin",
+          "architecture": "arm64",
+          "logicalCpus": 10,
+          "node": "v24.21.0"
+        },
+        "model": "unitary/toxic-bert",
+        "revision": "4d6c22e74ba2fdd26bc4f7238f50766b045a0d94",
+        "samples": 120,
+        "concurrency": 8,
+        "workers": 2,
+        "pollMs": 120,
+        "submissionMs": {
+          "mean": 5.346,
+          "p50": 4.877,
+          "p95": 9.185,
+          "p99": 13.301
+        },
+        "statusReadSamples": 755,
+        "statusReadMs": {
+          "mean": 3.454,
+          "p50": 2.983,
+          "p95": 5.444,
+          "p99": 17.997
+        },
+        "completionMs": {
+          "mean": 663.807,
+          "p50": 628.982,
+          "p95": 898.105,
+          "p99": 905.276
+        },
+        "storedProcessingMs": {
+          "mean": 592.117,
+          "p50": 589,
+          "p95": 810,
+          "p99": 878
+        },
+        "inferenceMs": {
+          "mean": 164.258,
+          "p50": 152,
+          "p95": 239,
+          "p99": 320
+        },
+        "queueDispatchMs": {
+          "mean": 366.7,
+          "p50": 367,
+          "p95": 555,
+          "p99": 618
+        },
+        "throughputPerSecond": 11.681,
+        "resources": {
+          "snapshots": 6,
+          "peakTotalCpuPercent": 684.96,
+          "peakTotalMemoryMiB": 1044.08,
+          "peakWorkerMemoryMiB": 419.3,
+          "peakWorkerCpuPercent": 352.84
+        },
+        "workerCompletionsIncludingWarmup": [64, 64]
+      }
+    ]
+  }
+}

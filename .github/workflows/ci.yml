@@ -1,0 +1,53 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: sh scripts/check.sh api
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: api-coverage
+          path: apps/api/coverage/
+
+  worker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.11.26'
+          python-version: '3.13'
+          enable-cache: true
+      - run: sh scripts/check.sh worker
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: worker-coverage
+          path: apps/worker/coverage.xml
+
+  containers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: docker compose config --quiet
+      - run: docker compose build api worker
+      - run: sh scripts/compose-test.sh

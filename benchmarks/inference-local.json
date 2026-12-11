@@ -1,0 +1,21 @@
+{
+  "environment": {
+    "os": "Darwin",
+    "architecture": "arm64",
+    "python": "3.13.15",
+    "logicalCpus": 10,
+    "torchThreads": 2
+  },
+  "model": "unitary/toxic-bert",
+  "revision": "4d6c22e74ba2fdd26bc4f7238f50766b045a0d94",
+  "localFilesOnly": true,
+  "samples": 100,
+  "warmup": 10,
+  "tokenCounts": [9, 20, 82, 156],
+  "modelLoadSeconds": 1.325,
+  "meanMs": 21.291,
+  "p50Ms": 15.715,
+  "p95Ms": 34.043,
+  "p99Ms": 34.928,
+  "textsPerSecond": 46.967
+}

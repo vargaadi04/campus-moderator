@@ -1,0 +1,12 @@
+{
+  "eventId": "00000000-0000-4000-8000-000000000003",
+  "type": "ModerationFailed",
+  "version": 1,
+  "correlationId": "00000000-0000-4000-8000-000000000004",
+  "jobId": "00000000-0000-4000-8000-000000000005",
+  "timestamp": "2026-01-01T10:00:00.000Z",
+  "payload": {
+    "code": "TEXT_TOO_LONG",
+    "attempt": 1
+  }
+}

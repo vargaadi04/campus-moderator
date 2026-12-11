@@ -1,0 +1,30 @@
+{
+  "name": "campus-moderator",
+  "private": true,
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "workspaces": [
+    "apps/api"
+  ],
+  "scripts": {
+    "build": "npm run build -w @campus/api",
+    "typecheck": "npm run typecheck -w @campus/api",
+    "lint": "eslint apps/api",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run test -w @campus/api",
+    "test:integration": "npm run test:integration -w @campus/api",
+    "test:e2e": "npm run test:e2e -w @campus/api",
+    "test:coverage": "npm run test:coverage -w @campus/api",
+    "migrate": "node apps/api/dist/infrastructure/database/migrate.js",
+    "ops": "node apps/api/dist/infrastructure/outbox/ops.js",
+    "start": "node apps/api/dist/server.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "eslint": "^10.0.0",
+    "prettier": "^3.6.2",
+    "typescript-eslint": "^8.68.0"
+  }
+}

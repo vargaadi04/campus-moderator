@@ -1,0 +1,27 @@
+{
+  "environment": {
+    "os": "darwin",
+    "architecture": "arm64",
+    "logicalCpus": 10,
+    "node": "v24.21.0"
+  },
+  "model": "unitary/toxic-bert",
+  "revision": "4d6c22e74ba2fdd26bc4f7238f50766b045a0d94",
+  "samples": 80,
+  "concurrency": 10,
+  "workers": 1,
+  "pollMs": 200,
+  "submissionMs": {
+    "mean": 4.664,
+    "p50": 3.194,
+    "p95": 12.564,
+    "p99": null
+  },
+  "completionMs": {
+    "mean": 268.246,
+    "p50": 211.898,
+    "p95": 418.109,
+    "p99": null
+  },
+  "throughputPerSecond": 34.929
+}

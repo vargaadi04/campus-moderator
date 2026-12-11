@@ -1,0 +1,63 @@
+[project]
+name = "campus-moderator-worker"
+version = "1.0.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "aiohttp>=3.13,<4",
+  "aio-pika>=9.6,<10",
+  "jsonschema>=4.25,<5",
+  "rfc3339-validator>=0.1.4,<1",
+]
+
+[project.optional-dependencies]
+model = [
+  "torch>=2.8,<3",
+  "transformers>=5.10,<6",
+]
+
+[dependency-groups]
+dev = [
+  "mypy>=1.19,<2",
+  "pytest>=9,<10",
+  "pytest-asyncio>=1.3,<2",
+  "pytest-cov>=7,<8",
+  "ruff>=0.14,<1",
+  "types-jsonschema>=4.25,<5",
+  "pip-audit>=2.9,<3",
+]
+
+[build-system]
+requires = ["hatchling==1.29.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/campus_moderator"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["torch", "transformers"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+markers = ["model: requires real pretrained model weights"]

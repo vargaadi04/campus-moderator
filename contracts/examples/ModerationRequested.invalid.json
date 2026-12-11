@@ -1,0 +1,11 @@
+{
+  "eventId": "00000000-0000-4000-8000-000000000001",
+  "type": "ModerationRequested",
+  "version": 2,
+  "correlationId": "00000000-0000-4000-8000-000000000004",
+  "jobId": "00000000-0000-4000-8000-000000000005",
+  "timestamp": "2026-01-01T10:00:00.000Z",
+  "payload": {
+    "text": "The campus library opens at nine."
+  }
+}
